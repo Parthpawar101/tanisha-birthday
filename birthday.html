@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tanisha ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #fff0f3;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+h1 { color: #ff4d6d; }
+
+.name {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+/* Gift */
+.gift {
+    font-size: 80px;
+    cursor: pointer;
+}
+
+/* Slideshow */
+.slideshow {
+    width: 200px;
+    height: 200px;
+    margin: 15px auto;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#message {
+    display: none;
+}
+
+/* Letter Popup */
+#letterBox {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 25px;
+    width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Tap to open your gift 🎁</h1>
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <div id="message">
+        <h2>Happy Birthday 🎂</h2>
+        <div class="name" id="name"></div>
+
+        <!-- Slideshow -->
+        <div class="slideshow">
+            <img id="slide" src="photo1.jpg">
+        </div>
+
+        <p id="typing"></p>
+
+        <!-- 💌 Letter Button -->
+        <button onclick="openLetter()" style="
+            margin-top:15px;
+            padding:10px 20px;
+            border:none;
+            border-radius:20px;
+            background:#ff4d6d;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        ">
+        💌 Open My Letter
+        </button>
+    </div>
+</div>
+
+<!-- 💌 Letter Popup -->
+<div id="letterBox">
+    <h3 style="color:#ff4d6d;">For Tanisha 💖</h3>
+
+    <p style="line-height:1.6; color:#444;">
+        Happy Birthday Tanisha ❤️<br><br>
+
+        You are the most special person in my life.  
+        Every moment with you feels like a dream ✨  
+
+        You make my world brighter and my heart happier 💕  
+
+        I’m really lucky to have you, and I hope today brings you all the happiness you deserve 😊  
+
+        Once again, Happy Birthday 💖  
+    </p>
+
+    <button onclick="closeLetter()" style="
+        margin-top:10px;
+        padding:8px 15px;
+        border:none;
+        border-radius:10px;
+        background:#ff4d6d;
+        color:white;
+        cursor:pointer;
+    ">
+    Close
+    </button>
+</div>
+
+<!-- Music -->
+<audio id="music" src="music.mp3"></audio>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+// Floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+// Name animation
+let nameText = "TANISHA 💖";
+let n = 0;
+
+function typeName() {
+    if (n < nameText.length) {
+        document.getElementById("name").innerHTML += nameText[n];
+        n++;
+        setTimeout(typeName, 100);
+    }
+}
+
+// Message typing
+let text = "Tanisha ❤️ You are my happiness. Every moment with you is magical 💕";
+let i = 0;
+
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text[i];
+        i++;
+        setTimeout(typeText, 50);
+    }
+}
+
+// Slideshow
+let images = ["photo1.jpg", "photo2.jpg", "photo3.jpg"];
+let index = 0;
+
+function startSlideshow() {
+    setInterval(() => {
+        index = (index + 1) % images.length;
+        document.getElementById("slide").src = images[index];
+    }, 2000);
+}
+
+// Open gift
+function openGift() {
+    document.querySelector(".gift").style.display = "none";
+    document.querySelector("h1").innerText = "For You ❤️";
+    document.getElementById("message").style.display = "block";
+
+    let audio = document.getElementById("music");
+    audio.play().catch(() => alert("Tap again for music 🎵"));
+
+    typeName();
+    typeText();
+    startSlideshow();
+
+    confetti({
+        particleCount: 200,
+        spread: 70
+    });
+}
+
+// Letter functions
+function openLetter() {
+    document.getElementById("letterBox").style.display = "block";
+}
+
+function closeLetter() {
+    document.getElementById("letterBox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
